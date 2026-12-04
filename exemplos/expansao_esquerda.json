@@ -1,0 +1,13 @@
+{
+  "descricao": "Sucessor unário: acrescenta um '1' à esquerda da entrada. Testa a expansão da fita para a esquerda.",
+  "estados": ["q0", "q1"],
+  "alfabeto_entrada": ["1"],
+  "alfabeto_fita": ["1", "_"],
+  "estado_inicial": "q0",
+  "estados_finais": ["q1"],
+  "transicoes": [
+    ["q0", "1", "q0", "1", "E"],
+    ["q0", "_", "q1", "1", "E"]
+  ],
+  "cadeias_teste": ["", "1", "111"]
+}

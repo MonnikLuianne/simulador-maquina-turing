@@ -1,0 +1,27 @@
+{
+  "descricao": "Palíndromos sobre {a, b}. Apaga o primeiro símbolo, vai até o fim e confere se o último é igual.",
+  "estados": ["q0", "qa", "qa2", "qb", "qb2", "qv", "qf"],
+  "alfabeto_entrada": ["a", "b"],
+  "alfabeto_fita": ["a", "b", "_"],
+  "estado_inicial": "q0",
+  "estados_finais": ["qf"],
+  "transicoes": [
+    ["q0", "a", "qa", "_", "D"],
+    ["q0", "b", "qb", "_", "D"],
+    ["q0", "_", "qf", "_", "D"],
+    ["qa", "a", "qa", "a", "D"],
+    ["qa", "b", "qa", "b", "D"],
+    ["qa", "_", "qa2", "_", "E"],
+    ["qa2", "a", "qv", "_", "E"],
+    ["qa2", "_", "qf", "_", "D"],
+    ["qb", "a", "qb", "a", "D"],
+    ["qb", "b", "qb", "b", "D"],
+    ["qb", "_", "qb2", "_", "E"],
+    ["qb2", "b", "qv", "_", "E"],
+    ["qb2", "_", "qf", "_", "D"],
+    ["qv", "a", "qv", "a", "E"],
+    ["qv", "b", "qv", "b", "E"],
+    ["qv", "_", "q0", "_", "D"]
+  ],
+  "cadeias_teste": ["", "a", "aba", "abba", "babab", "ab", "abb", "aabab"]
+}

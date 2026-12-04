@@ -1,0 +1,13 @@
+{
+  "descricao": "Arquivo INVÁLIDO de propósito: duas transições para (q0, a). O leitor deve recusar.",
+  "estados": ["q0", "q1"],
+  "alfabeto_entrada": ["a"],
+  "alfabeto_fita": ["a", "_"],
+  "estado_inicial": "q0",
+  "estados_finais": ["q1"],
+  "transicoes": [
+    ["q0", "a", "q0", "a", "D"],
+    ["q0", "a", "q1", "a", "D"]
+  ],
+  "cadeias_teste": ["a"]
+}

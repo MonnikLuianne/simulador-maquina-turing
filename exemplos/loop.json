@@ -1,0 +1,13 @@
+{
+  "descricao": "Nunca para: anda para a direita para sempre. Testa o limite de passos (use --limite).",
+  "estados": ["q0", "qf"],
+  "alfabeto_entrada": ["a"],
+  "alfabeto_fita": ["a", "_"],
+  "estado_inicial": "q0",
+  "estados_finais": ["qf"],
+  "transicoes": [
+    ["q0", "a", "q0", "a", "D"],
+    ["q0", "_", "q0", "_", "D"]
+  ],
+  "cadeias_teste": ["a"]
+}
