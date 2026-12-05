@@ -46,3 +46,5 @@ def exibir(cadeia: str, historico: list, resultado: dict, rastreio: bool = False
         print(linha)
 
     print(f"Resultado: {resultado['status']} ({resultado['motivo']})")
+    if resultado["motivo"].startswith("Limite de "):
+        print("Observação: execução interrompida; não é possível concluir se a cadeia pertence à linguagem.")
