@@ -1,5 +1,5 @@
 """
-main.py - Ponto de entrada (Pessoa 3)
+main.py - Ponto de entrada (Samuel)
 Uso: python main.py exemplos/enunciado.json [--rastreio] [--limite N]
 """
 import argparse
