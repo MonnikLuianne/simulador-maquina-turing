@@ -1,5 +1,5 @@
 """
-leitor.py - Leitura e validação do arquivo da MT (Pessoa 1)
+leitor.py - Leitura e validação do arquivo da MT (Luidge)
 
 Lê o arquivo JSON com a definição formal da Máquina de Turing, valida a
 definição e devolve o dicionário mt no formato do contrato:
