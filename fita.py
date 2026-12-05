@@ -1,5 +1,5 @@
 """
-fita.py - Fita da Máquina de Turing (Pessoa 2)
+fita.py - Fita da Máquina de Turing (Monnik)
 
 A fita é uma lista de símbolos que cresce sob demanda nos dois sentidos,
 simulando a fita infinita. Toda posição nunca visitada contém o branco "_".
