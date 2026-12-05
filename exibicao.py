@@ -1,5 +1,5 @@
 """
-exibicao.py - Formatação das CIs e Modo de Rastreio (Pessoa 3)
+exibicao.py - Formatação das CIs e Modo de Rastreio
 
 Recebe historico e resultado (gerados por maquina.executar) e imprime:
     Passo 0 : (q0, a) abb_
