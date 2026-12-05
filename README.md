@@ -17,11 +17,12 @@ Instantâneas (CIs) até a aceitação ou rejeição.
 
 ## 1. Tecnologias e Dependências
 
-- **Linguagem:** Python 3 (testado com Python 3.8 ou superior).
+- **Linguagem:** Python 3 (Python 3.8 ou superior recomendado).
 - **Bibliotecas:** apenas a biblioteca padrão do Python:
   - `json`: decodificar o arquivo de entrada;
   - `argparse`: ler os argumentos da linha de comando;
   - `sys`: mensagens de erro e código de saída.
+  - `unittest`, `io`, `contextlib`, `subprocess`, `tempfile`, `pathlib`, `os` e `copy`: testes automatizados.
 - **Nenhuma** biblioteca de autômatos ou de Teoria da Computação é usada. A fita, a função
   de transição e todo o processo de computação foram implementados manualmente.
 - Não há nada para instalar (sem `pip install`) e nada para compilar.
@@ -52,7 +53,7 @@ Opções:
 |---|---|
 | `arquivo` | Caminho do arquivo JSON com a definição da MT (obrigatório). |
 | `--rastreio` | Ativa o Modo de Rastreio: além das CIs, mostra a transição usada em cada passo. |
-| `--limite N` | Número máximo de passos por cadeia (padrão: 1000). Ao atingir o limite, a cadeia é rejeitada por possível loop, já que uma MT pode nunca parar. |
+| `--limite N` | Número máximo de passos por cadeia (padrão: 1000). Ao atingir o limite, a execução é interrompida por possível loop. Isso não prova que a cadeia não pertence à linguagem. |
 
 Testes automatizados:
 
@@ -60,6 +61,8 @@ Testes automatizados:
 python testes/teste_fita.py
 python testes/teste_maquina.py
 python testes/teste_leitor.py
+python testes/teste_exibicao.py
+python testes/teste_main.py
 ```
 
 ## 3. Forma de Interação
@@ -103,7 +106,7 @@ $ python main.py exemplos/invalido_nao_deterministico.json
 Erro ao ler exemplos/invalido_nao_deterministico.json: transição 2 ['q0', 'a', 'q1', 'a', 'D']: MT não determinística, já existe δ(q0, a) = ('q0', 'a', 'D')
 ```
 
-Uma cadeia com símbolos fora de Σ gera apenas um aviso e é processada normalmente.
+Uma cadeia com símbolos fora de Σ gera um aviso do leitor e é rejeitada pelo `main.py`, sem simular a MT. As demais cadeias continuam sendo processadas.
 
 ### 3.2. Formato da saída
 
@@ -145,7 +148,9 @@ Passo 3 : aab (q1, b) _    [δ(q0, b) = (q1, b, D)]
 |---|---|
 | A máquina entra em um estado final | **ACEITA** |
 | Não existe transição para o par (estado, símbolo lido) | **REJEITADA** (travamento) |
-| O número de passos atinge `--limite` | **REJEITADA** (possível loop) |
+| O número de passos atinge `--limite` | **REJEITADA** (interrupção por limite; pertinência inconclusiva) |
+
+O status de rejeição por limite mantém o contrato do motor, mas não representa uma rejeição matemática: a máquina pode aceitar após mais passos. A interface exibe essa ressalva.
 
 ### 3.4. Exemplos incluídos (`exemplos/`)
 
@@ -192,7 +197,7 @@ mt = {
 
 - A função de transição δ é um **dicionário** cuja chave é `(estado, símbolo_lido)` e cujo
   valor é `(próximo_estado, símbolo_escrito, direção)`. Cada passo busca a transição em
-  tempo O(1), e o fato de cada chave ter um só valor garante o **determinismo**: duas
+  tempo médio O(1), e o fato de cada chave ter um só valor garante o **determinismo**: duas
   transições diferentes para a mesma chave são recusadas na leitura.
 - Erros geram a exceção `ErroLeitura`, que o `main.py` transforma em mensagem.
 
@@ -236,11 +241,10 @@ resultado = {"status": "ACEITA" | "REJEITADA", "motivo": "..."}
 
 ### `main.py`: interface de linha de comando
 
-Lê os argumentos (`argparse`), carrega a MT com `ler`, e para cada cadeia chama
-`executar` e depois `exibir`.
+Lê os argumentos (`argparse`), carrega a MT com `ler`, valida cada cadeia contra Σ e, se válida, chama `executar`. Em seguida chama `exibir` para apresentar o resultado.
 
 ### `testes/`
 
-Testes simples em Python puro (sem frameworks): `teste_fita.py` (expansão da fita),
+Testes usando apenas a biblioteca padrão do Python: `teste_fita.py` (expansão da fita),
 `teste_maquina.py` (motor com MTs escritas à mão) e `teste_leitor.py` (validação e
-resultados esperados de todos os exemplos).
+resultados esperados de todos os exemplos), `teste_exibicao.py` (formatação e rastreio) e `teste_main.py` (interface integrada).
