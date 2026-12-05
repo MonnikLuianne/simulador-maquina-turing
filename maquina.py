@@ -1,5 +1,5 @@
 """
-maquina.py - Motor de execução da Máquina de Turing Determinística (Pessoa 2)
+maquina.py - Motor de execução da Máquina de Turing Determinística (Monnik)
 
 Recebe a MT no formato do contrato (gerado por leitor.py) e uma cadeia,
 executa a computação passo a passo e devolve o histórico de configurações
